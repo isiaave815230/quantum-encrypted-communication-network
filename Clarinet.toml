@@ -1,0 +1,20 @@
+[project]
+name = "quantum-encrypted-communication-network"
+description = "Revolutionary communication platform with quantum key distribution and blockchain technology"
+authors = []
+telemetry = true
+cache_dir = "./.cache"
+
+[contracts.quantum-key-distribution-manager]
+path = "contracts/quantum-key-distribution-manager.clar"
+
+[contracts.encrypted-message-routing-system]
+path = "contracts/encrypted-message-routing-system.clar"
+
+[repl.analysis]
+passes = ["check_checker"]
+check_checker = { trusted_sender = false, trusted_caller = false, callee_filter = false }
+
+[project.deployment]
+network = "devnet"
+deployer = "deployer"
