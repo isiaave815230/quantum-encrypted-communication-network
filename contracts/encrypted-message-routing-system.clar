@@ -82,11 +82,11 @@
 
 ;; Helper functions
 (define-private (generate-message-id (sender principal) (recipient principal))
-  (keccak256 0x1111222233334444555566667777888899990000aaaabbbbccccddddeeeefffff)
+  (keccak256 0x1111222233334444555566667777888899990000aaaabbbbccccddddeeeeabcd)
 )
 
 (define-private (generate-node-id (operator principal))
-  (keccak256 0x2222333344445555666677778888999900001111aaaabbbbccccddddeeeefffff)
+  (keccak256 0x2222333344445555666677778888999900001111aaaabbbbccccddddeeee1234)
 )
 
 (define-private (calculate-routing-path (sender principal) (recipient principal))
@@ -175,8 +175,8 @@
   (encryption-level uint)
   (message-retention uint))
   (let 
-    ((group-id (keccak256 0x3333444455556666777788889999000011112222aaaabbbbccccddddeeeefffff))
-     (group-key-id (keccak256 0x4444555566667777888899990000111122223333aaaabbbbccccddddeeeefffff)))
+    ((group-id (keccak256 0x3333444455556666777788889999000011112222aaaabbbbccccddddeeee5678))
+     (group-key-id (keccak256 0x4444555566667777888899990000111122223333aaaabbbbccccddddeeee9abc)))
     (asserts! (validate-encryption-level encryption-level) ERR-INVALID-PARAMETERS)
     (asserts! (> (len initial-members) u0) ERR-INVALID-PARAMETERS)
     (map-set group-communications
@@ -201,7 +201,7 @@
   (let 
     ((message (unwrap! (map-get? encrypted-messages { message-id: message-id }) ERR-MESSAGE-NOT-FOUND))
      (node (unwrap! (map-get? routing-nodes { node-id: node-id }) ERR-MESSAGE-NOT-FOUND))
-     (history-id (keccak256 0x5555666677778888999900001111222233334444aaaabbbbccccddddeeeefffff)))
+     (history-id (keccak256 0x5555666677778888999900001111222233334444aaaabbbbccccddddeeeedef0)))
     (asserts! (is-eq tx-sender (get node-operator node)) ERR-NOT-AUTHORIZED)
     (asserts! (is-eq (get node-status node) "active") ERR-ROUTING-FAILED)
     ;; Record routing history

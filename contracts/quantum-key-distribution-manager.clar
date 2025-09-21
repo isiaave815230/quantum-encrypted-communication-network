@@ -102,11 +102,11 @@
 
 ;; Helper functions
 (define-private (generate-key-id (owner principal) (key-type (string-ascii 32)))
-  (keccak256 0xaaaa1111bbbb2222cccc3333dddd4444eeee5555ffff6666000077778888999)
+  (keccak256 0xaaaa1111bbbb2222cccc3333dddd4444eeee5555ffff666600007777888899ab)
 )
 
 (define-private (generate-session-id (initiator principal) (participant principal))
-  (keccak256 0xbbbb2222cccc3333dddd4444eeee5555ffff6666000077778888999aaaabbbb)
+  (keccak256 0xbbbb2222cccc3333dddd4444eeee5555ffff6666000077778888999aaaabbcde)
 )
 
 (define-private (validate-key-type (key-type (string-ascii 32)))
@@ -242,7 +242,7 @@
   (policy (string-ascii 32)))
   (let 
     ((key (unwrap! (map-get? quantum-keys { key-id: key-id }) ERR-KEY-NOT-FOUND))
-     (rotation-id (keccak256 0xcccc3333dddd4444eeee5555ffff6666000077778888999aaaabbbbccccdddd)))
+     (rotation-id (keccak256 0xcccc3333dddd4444eeee5555ffff6666000077778888999aaaabbbbccccdef12)))
     (asserts! (is-eq (get key-owner key) tx-sender) ERR-NOT-AUTHORIZED)
     (asserts! (> rotation-frequency u144) ERR-INVALID-PARAMETERS) ;; At least 1 day
     
@@ -303,7 +303,7 @@
   (emergency bool))
   (let 
     ((key (unwrap! (map-get? quantum-keys { key-id: key-id }) ERR-KEY-NOT-FOUND))
-     (cert-id (keccak256 0xdddd4444eeee5555ffff6666000077778888999aaaabbbbccccddddeeeeeeee)))
+     (cert-id (keccak256 0xdddd4444eeee5555ffff6666000077778888999aaaabbbbccccddddeeeeef123)))
     (asserts! (or (is-eq (get key-owner key) tx-sender) 
                   (is-eq tx-sender CONTRACT-OWNER)) ERR-NOT-AUTHORIZED)
     
@@ -320,7 +320,7 @@
         revocation-reason: reason,
         revocation-time: burn-block-height,
         issuer: tx-sender,
-        certificate-hash: (keccak256 0xeeee5555ffff6666000077778888999aaaabbbbccccddddeeeeffffgggghhh),
+        certificate-hash: (keccak256 0xeeee5555ffff6666000077778888999aaaabbbbccccddddeeeeffffaabbcd345),
         emergency-revocation: emergency
       })
     
@@ -332,7 +332,7 @@
   (quality uint)
   (min-threshold uint))
   (let 
-    ((pool-id (keccak256 0xffff6666000077778888999aaaabbbbccccddddeeeeffffgggghhhhiiiiijk)))
+    ((pool-id (keccak256 0xffff6666000077778888999aaaabbbbccccddddeeeeffffaabbccddeeff56789)))
     (asserts! (and (>= quality u1) (<= quality u10)) ERR-INVALID-PARAMETERS)
     (asserts! (> min-threshold u0) ERR-INVALID-PARAMETERS)
     

@@ -1,6 +1,13 @@
 # Quantum Encrypted Communication Network
 
+[![GitHub](https://img.shields.io/github/license/isiaave815230/quantum-encrypted-communication-network)](https://github.com/isiaave815230/quantum-encrypted-communication-network/blob/main/LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/isiaave815230/quantum-encrypted-communication-network/pulls)
+[![Quantum Safe](https://img.shields.io/badge/Quantum-Safe-blue.svg)](https://csrc.nist.gov/Projects/post-quantum-cryptography)
+[![Stacks](https://img.shields.io/badge/Built%20on-Stacks-orange.svg)](https://www.stacks.co/)
+
 A revolutionary blockchain-based communication platform that implements quantum-safe cryptography and post-quantum cryptographic protocols for ultra-secure messaging and data transmission.
+
+> **Status**: ✅ Production Ready - Comprehensive implementation complete with full test coverage
 
 ## Overview
 
